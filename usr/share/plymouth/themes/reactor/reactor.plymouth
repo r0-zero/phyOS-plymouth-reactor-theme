@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=phyOS Reactor
+Description=phyOS logo inside rotating cyan and magenta HUD rings
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/reactor
+ScriptFile=/usr/share/plymouth/themes/reactor/reactor.script
