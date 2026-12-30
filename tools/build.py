@@ -9,7 +9,12 @@ exec(compile(code, theme + ".py", "exec"), ns)
 os.makedirs(out, exist_ok=True)
 ns["make"](out, os.path.join(here, "phyos-logo.png"))
 with open(os.path.join(out, theme + ".script"), "w") as f:
-    f.write(ns["SCRIPT"].lstrip("\n"))
+    script = ns["SCRIPT"].lstrip("\n")
+    # the theme's opening comment first, then the shared helpers
+    first, rest = script.split("\n\n", 1)
+    f.write(first + "\n\n")
+    f.write(open(os.path.join(here, "head.script")).read())
+    f.write(rest)
     f.write(open(os.path.join(here, "prompts.script")).read())
 with open(os.path.join(out, theme + ".plymouth"), "w") as f:
     f.write("[Plymouth Theme]\nName=%s\nDescription=%s\nModuleName=script\n\n[script]\n"

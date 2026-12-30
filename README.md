@@ -19,8 +19,9 @@ sudo mkinitcpio -P
 
 ## Changing the artwork
 
-All images are generated. Edit `tools/reactor.py` (or the shared `tools/common.py`
-and `tools/prompts.script`), then rebuild the theme directory:
+All images and the script are generated. Edit `tools/reactor.py`, or the shared
+`tools/common.py`, `tools/head.script` and `tools/prompts.script`, then rebuild
+the theme directory:
 
 ```
 python3 tools/build.py reactor usr/share/plymouth/themes/reactor
